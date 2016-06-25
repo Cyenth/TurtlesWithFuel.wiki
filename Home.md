@@ -18,62 +18,6 @@ Persisting the turtle's state through restarts is simply a matter of aggressive 
 
 The final piece of the puzzle is the behavior tree. If one were to use TWF with only the functionality already described, most of the programmer's code would involve preparing to move, moving, saving the turtles state, deleting the recover file, repeat. This would be incredibly tedious *and* wouldn't solve the original problem - while the programmer would know where the turtle is at all times, he would still have to write all the necessary code to figure out what the turtle was doing after restarts. Behavior trees allow for both saving where the turtle is *and* what the turtle is doing, all while providing a way to abstract away the saving/loading!
 
-# API Overview
+# API Notes
 
 The API is *not* saved or loaded using the library pattern that CC provides. At the cost of going against the grain, this allows for TWF to avoid cluttering the global namespace excessively or accidentally, allows for better modularity, and makes in-line usage examples more immediately obvious. For the user's part, the only difference is where normally one would use `os.loadAPI`, they should instead use `dofile`. Due to defensive if statements, this will not cause objects to be regenerated if TWF has already been loaded.
-
-
-## API Reference
-
-### twf.movement
-
-#### twf.movement.direction
-
-A relative direction is FORWARD/LEFT/RIGHT/BACK/UP/DOWN, whereas an absolute direction is NORTH/EAST/SOUTH/WEST/UP/DOWN. Alas, this causes some ambiguity for UP/DOWN, however this is alleviated since altering UP/DOWN doesn't affect it (since the turtle can never be oriented up or down).
-
-**Constants**
-
-    NORTH - Cardinal north
-    EAST  - Cardinal east
-    SOUTH - Cardinal south
-    WEST  - Cardinal west
-    UP    - Against gravity
-    DOWN  - With gravity
-    
-    NEGATIVE_Z - Synonym for NORTH
-    POSITIVE_X - Synonym for EAST
-    POSITIVE_Z - Synonym for SOUTH
-    NEGATIVE_X - Synonym for WEST
-    POSITIVE_Y - Synonym for UP
-    NEGATIVE_Y - Synonym for DOWN
-    
-    FORWARD - Something forward (of something)
-    RIGHT   - Something to the right (of something)
-    BACK    - Something behind (something)
-    LEFT    - Something left (of something)
-
-    CLOCKWISE         - Synonym to RIGHT (looking down from above)
-    COUNTER_CLOCKWISE - Synonym to LEFT (looking down from above)
-
-Functions
-
----
-
-changeInX(dir)
-
-Returns the change in x by going in the specified absolute direction one unit.
-
-Params:
-
-1. dir - twf.movement.direction absolute direction
-
-Return Value
-  A number for the change in x when moving in the specified direction
-
-Usage:
-
-    dofile('twf_movement.lua')
-    local direction = twf.movement.direction
-
-    -- prints 1
-    print(direction.changeInY(direction.UP)) 
